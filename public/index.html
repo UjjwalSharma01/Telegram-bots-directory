@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BotsArchive Explorer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#/weekly">Bots<span>Archive</span></a>
+    <form id="search-form" class="search" role="search">
+      <input id="search-input" type="search" placeholder="Search bots, e.g. music" aria-label="Search bots" required>
+      <button>Search</button>
+    </form>
+  </header>
+
+  <nav class="tabs" aria-label="Sections">
+    <a data-tab="weekly" href="#/weekly">This week</a>
+    <a data-tab="best" href="#/best">All time</a>
+    <a data-tab="categories" href="#/categories">Categories</a>
+    <a data-tab="explorer" href="#/explorer">API explorer</a>
+  </nav>
+
+  <main>
+    <div id="controls"></div>
+    <div id="head" class="head">
+      <h1 id="title"></h1>
+      <p id="meta" aria-live="polite"></p>
+    </div>
+    <div id="toolbar" class="toolbar" hidden>
+      <input id="filter" type="search" placeholder="Filter these results" aria-label="Filter these results">
+      <select id="sort" aria-label="Sort by">
+        <option value="">API order</option>
+        <option value="stars">Most stars</option>
+        <option value="votes">Most votes</option>
+        <option value="vote">Highest rating</option>
+        <option value="name">Name A–Z</option>
+        <option value="id">Newest ID</option>
+      </select>
+    </div>
+    <div id="content"></div>
+    <details id="raw" hidden>
+      <summary>Raw response</summary>
+      <p><a id="raw-link" target="_blank" rel="noopener noreferrer"></a> <button id="copy" type="button" class="quiet">Copy JSON</button></p>
+      <pre id="raw-body"></pre>
+    </details>
+  </main>
+
+  <dialog id="modal" aria-label="Bot details">
+    <button id="modal-close" class="quiet" type="button">Close</button>
+    <div id="modal-body"></div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
